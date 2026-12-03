@@ -132,11 +132,13 @@ function simulateSmartPlay(level) {
 }
 
 describe('Energy Conservation Core Simulation', () => {
-  it('defines 10 electrical systems and 20 unique levels', () => {
+  it('defines 10 electrical systems and 5 unique levels completable under 5 minutes', () => {
     expect(ELECTRICAL_SYSTEMS).toHaveLength(10);
-    expect(LEVELS).toHaveLength(20);
+    expect(LEVELS).toHaveLength(5);
     const ids = new Set(LEVELS.map((l) => l.id));
-    expect(ids.size).toBe(20);
+    expect(ids.size).toBe(5);
+    const totalDuration = LEVELS.reduce((sum, l) => sum + l.durationSeconds, 0);
+    expect(totalDuration).toBeLessThanOrEqual(300);
   });
 
   it('calculates net power and kWh battery delta accurately', () => {
@@ -153,7 +155,7 @@ describe('Energy Conservation Core Simulation', () => {
       completedLevels: { 1: { stars: 9, highScore: -50 }, badKey: {} },
       achievements: [123, 'energy_saver', 'energy_saver'],
     });
-    expect(partial.unlockedLevel).toBe(2);
+    expect(partial.unlockedLevel).toBe(5);
     expect(partial.completedLevels[1].stars).toBe(3);
     expect(partial.completedLevels[1].highScore).toBe(0);
     expect(partial.achievements).toEqual(['energy_saver']);

@@ -51,10 +51,10 @@ export default function StoryScreen({ onProceed, onBack }) {
           <div className="story-beat">
             <span className="story-beat-year">GOAL</span>
             <div>
-              <strong>20 Missions to Restore Earth&apos;s Power</strong>
+              <strong>5 Missions to Restore Earth&apos;s Power</strong>
               <p style={{ margin: '4px 0 0', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
                 Harness Solar Panels, Wind Turbines, Backup Generators, and Emergency Reserves.
-                Keep survivors alive through 20 escalating crises until you charge the Restoration
+                Keep survivors alive through 5 escalating crises until you charge the Restoration
                 Core and bring the main power grid back online.
               </p>
             </div>

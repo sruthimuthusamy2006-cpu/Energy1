@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Globe, Home, LayoutGrid, Star, Trophy } from 'lucide-react';
+import { TOTAL_LEVELS } from '../data/levels';
 import { audioController } from '../utils/audio';
 
 /**
@@ -145,7 +146,7 @@ export default function VictoryScreen({ saveData, onLevelSelect, onMainMenu }) {
           <div className="menu-stat-pill">
             <span className="menu-stat-label">Total Stars</span>
             <span className="menu-stat-value" style={{ color: '#facc15' }}>
-              <Star size={15} fill="#facc15" style={{ verticalAlign: 'middle' }} /> {totalStars}/60
+              <Star size={15} fill="#facc15" style={{ verticalAlign: 'middle' }} /> {totalStars}/{TOTAL_LEVELS * 3}
             </span>
           </div>
           <div className="menu-stat-pill">

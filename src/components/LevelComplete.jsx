@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, Award, LayoutGrid, RotateCcw, Star } from 'lucide-react';
 import { ACHIEVEMENTS } from '../data/achievements';
+import { TOTAL_LEVELS } from '../data/levels';
 import { audioController } from '../utils/audio';
 
 export default function LevelComplete({
@@ -96,7 +97,7 @@ export default function LevelComplete({
         )}
 
         <div className="menu-actions">
-          {level.id < 20 ? (
+          {level.id < TOTAL_LEVELS ? (
             <button
               className="btn btn-primary"
               onClick={() => {

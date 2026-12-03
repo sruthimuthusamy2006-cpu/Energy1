@@ -1,4 +1,5 @@
 import React, { useState, useCallback } from 'react';
+import { TOTAL_LEVELS } from './data/levels';
 import { useSaveProgress } from './hooks/useSaveProgress';
 import MainMenu from './components/MainMenu';
 import StoryScreen from './components/StoryScreen';
@@ -95,7 +96,7 @@ export default function App() {
           onMissionComplete={recordMissionComplete}
           onToggleSound={toggleSound}
           onOpenSettings={() => openSettingsFrom('game')}
-          onNextLevel={(nextId) => openLevel(Math.min(20, nextId))}
+          onNextLevel={(nextId) => openLevel(Math.min(TOTAL_LEVELS, nextId))}
           onFinalVictory={() => setScreen('victory')}
           onLevelSelect={() => setScreen('levels')}
           onMainMenu={() => setScreen('menu')}

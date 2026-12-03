@@ -7,13 +7,13 @@ A futuristic 2D survival strategy game built with **React.js, Vite, HTML5 Canvas
 
 ## 1. Project Introduction
 
-**ENERGY CONSERVATION** places the player in the role of the **Energy Control Officer** inside an underground shelter in the year **2085**. After a global power grid collapse, the shelter relies on finite battery storage, variable renewable generation, and backup fuel reserves. To keep survivors alive across 20 escalating missions, players must balance real-time power generation against electrical load, protect life-support systems, and ultimately recharge the Restoration Core to bring the world's power grid back online.
+**ENERGY CONSERVATION** places the player in the role of the **Energy Control Officer** inside an underground shelter in the year **2085**. After a global power grid collapse, the shelter relies on finite battery storage, variable renewable generation, and backup fuel reserves. To keep survivors alive across 5 escalating missions (a focused ~4-minute full campaign), players must balance real-time power generation against electrical load, protect life-support systems, and ultimately recharge the Restoration Core to bring the world's power grid back online.
 
 ---
 
 ## 2. Abstract
 
-Global energy resilience and demand-side conservation are critical real-world engineering challenges. **ENERGY CONSERVATION** translates electrical load management, renewable intermittency, battery state-of-charge physics, and emergency triage into an interactive 2D survival strategy simulation. Using deterministic per-level scenarios, consistent kilowatt (`kW`) and kilowatt-hour (`kWh`) modeling, and live visual feedback on a 2D subterranean cutaway canvas, the game teaches strategic energy prioritization while maintaining engaging gameplay across 20 progressive levels.
+Global energy resilience and demand-side conservation are critical real-world engineering challenges. **ENERGY CONSERVATION** translates electrical load management, renewable intermittency, battery state-of-charge physics, and emergency triage into an interactive 2D survival strategy simulation. Using deterministic per-level scenarios, consistent kilowatt (`kW`) and kilowatt-hour (`kWh`) modeling, and live visual feedback on a 2D subterranean cutaway canvas, the game teaches strategic energy prioritization while maintaining engaging gameplay across 5 progressive levels.
 
 ---
 
@@ -29,7 +29,7 @@ Conventional educational resources on energy conservation often rely on static c
 - Model **10 interactive electrical systems** with distinct wattage demands, importance tiers, and survival consequences.
 - Simulate **4 energy sources** (Solar Panels, Wind Turbines, Backup Generator, and Emergency Battery Reserve) with day/night, cloudy, and storm conditions.
 - Track **6 survival indicators** (Oxygen, Water, Food, Health, Temperature, Security) with Normal, Warning, and Critical states.
-- Deliver **20 unique, deterministic, playable missions** progressing from Easy to Final Challenge.
+- Deliver **5 unique, deterministic, playable missions** progressing from Easy to Final Challenge (completable in under 5 minutes).
 - Provide responsive desktop and mobile layouts, offline Web Audio sound/music, LocalStorage auto-save, achievements, and 3-star scoring.
 
 ---
@@ -168,28 +168,13 @@ Battery (%)          = (New Battery / Capacity) * 100
 
 ---
 
-## 11. All 20 Level Descriptions
+## 11. All 5 Level Descriptions
 
-1. **Level 1 – FIRST POWER FAILURE (Easy):** Activate Oxygen Generator, keep Emergency Lighting ON, turn OFF Entertainment, and maintain Battery > 50%.
-2. **Level 2 – SAVE THE OXYGEN (Easy):** Raise Oxygen to 70%+ while shedding Heating & Entertainment to keep load ≤ 8.5 kW.
-3. **Level 3 – WATER CRISIS (Easy):** Activate Water Purifier, produce 45 L of clean water, reach 65%+ Water, and keep Battery ≥ 45%.
-4. **Level 4 – FOOD PRESERVATION (Easy):** Enable Food Refrigerator, cut unnecessary Cooling, keep Food ≥ 52%, and maintain Oxygen & Battery ≥ 45%.
-5. **Level 5 – MEDICAL EMERGENCY (Easy):** Power Medical Equipment, maintain Oxygen ≥ 65%, restore Health ≥ 72%, and keep Battery ≥ 40%.
-6. **Level 6 – NIGHT SURVIVAL (Medium):** Survive zero solar output at night with Emergency Lighting, Oxygen, and Water active.
-7. **Level 7 – EXTREME TEMPERATURE (Medium):** Stabilize shelter temperature (18°C–25°C) against a 4°C cold front without draining battery below 35%.
-8. **Level 8 – SECURITY BREACH (Medium):** Counter perimeter threats by powering Security Cameras to 75%+ security while balancing battery.
-9. **Level 9 – COMMUNICATION FAILURE (Medium):** Power the Communication Tower to transmit 100% emergency SOS within 65 seconds.
-10. **Level 10 – GENERATOR BREAKDOWN (Medium):** Recover from 38% starting battery under cloudy skies using the Backup Generator.
-11. **Level 11 – SOLAR POWER CHALLENGE (Medium):** Manage 65% solar attenuation under heavy cloud cover; qualify for *Renewable Energy Expert* by skipping the generator.
-12. **Level 12 – WATER AND FOOD BALANCE (Medium):** Sustain Water Purifier and Food Refrigerator simultaneously.
-13. **Level 13 – POWER GRID OVERLOAD (Medium):** Shed excess load below the 11.5 kW breaker limit immediately to stop overload drain.
-14. **Level 14 – RESCUE MISSION (Medium):** Transmit a 100% rescue signal with Emergency Lighting active and Health ≥ 60% during a day-to-dusk cycle.
-15. **Level 15 – THE LONG WINTER (Hard):** Protect survivors from -8°C extreme cold (17°C–25°C target) using cycled heating and backup fuel.
-16. **Level 16 – CRITICAL BATTERY (Hard):** Recover from a 22% critical battery start up to 45%+ using load shedding, Generator, and Emergency Reserves.
-17. **Level 17 – MULTIPLE SYSTEM FAILURE (Hard):** Restore Oxygen, Water, and Medical bays simultaneously during trauma emergencies.
-18. **Level 18 – THE FINAL STORM (Hard):** Survive a storm with damaged wind turbines and perimeter threats.
-19. **Level 19 – LAST ENERGY RESERVE (Very Hard):** Budget 48% generator fuel at night with zero solar power to keep all vitals safe.
-20. **Level 20 – RESTORE THE WORLD (Final Challenge):** Power all essential systems, protect survivor health, and charge the Restoration Core to 100% to restart the global grid.
+1. **Level 1 – FIRST POWER FAILURE (Easy, 45s):** Activate Oxygen Generator, keep Emergency Lighting ON, turn OFF Entertainment, and maintain Battery ≥ 50%.
+2. **Level 2 – WATER & FOOD CRISIS (Easy, 50s):** Purify 40 L of clean water, activate Food Refrigerator, preserve Food ≥ 55%, and conserve Battery ≥ 45%.
+3. **Level 3 – NIGHT & EXTREME COLD (Medium, 50s):** Survive zero solar output at night with 4°C ambient cold; keep Emergency Lighting ON, stabilize temperature (18°C–25°C), defend Security ≥ 65%, and finish with Battery ≥ 30%.
+4. **Level 4 – GRID OVERLOAD & RESCUE (Hard, 50s):** Shed load ≤ 11.0 kW, switch OFF Entertainment, power Communication Tower to transmit 100% rescue SOS, and keep Health ≥ 65%.
+5. **Level 5 – RESTORE THE WORLD (Final Challenge, 55s):** Power Oxygen, Water, Fridge, Medical Equipment, Comms Tower, and Emergency Lighting simultaneously, keep Survivor Health ≥ 60%, and charge the Restoration Core to 100% to restart Earth's power grid.
 
 ---
 
@@ -248,11 +233,9 @@ npm run preview
 
 - **Automated Unit & Full-Campaign Simulation (`npm test`):**
   - Executed via Vitest (`tests/simulation.test.js`).
-  - **26 / 26 tests passed**, verifying net power/kWh math, LocalStorage save sanitization & reset round-trips, blackout & scoring logic, and deterministic solvability of **all 20 levels**.
+  - **11 / 11 tests passed**, verifying net power/kWh math, LocalStorage save sanitization & reset round-trips, blackout & scoring logic, total campaign duration ≤ 5 minutes, and deterministic solvability of **all 5 levels**.
 - **Production Build (`npm run build`):**
   - Built cleanly with Vite (`dist/index.html`, bundled CSS and JS with zero build errors).
-- **Browser UI & Responsive Verification:**
-  - Verified live rendered app in browser across Main Menu, Story Briefing, How To Play, 20-Level Selection, Settings, Level 1 Gameplay Dashboard, system switching, Pause/Resume, Level Complete, and 390×844 mobile layout with zero console/page errors and zero horizontal overflow.
 
 ---
 

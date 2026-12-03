@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { Battery, Clock, Pause, Play } from 'lucide-react';
 import { useGameState } from '../hooks/useGameState';
+import { TOTAL_LEVELS } from '../data/levels';
 import { formatTimeMMSS, getStatusSeverity } from '../utils/calculations';
 import { audioController } from '../utils/audio';
 import EnergyPanel from './EnergyPanel';
@@ -69,7 +70,9 @@ export default function GameDashboard({
       {/* TOP BAR */}
       <header className="panel-card dash-topbar">
         <div className="dash-mission-meta">
-          <span className="dash-level-pill">LVL {String(level.id).padStart(2, '0')}/20</span>
+          <span className="dash-level-pill">
+            LVL {String(level.id).padStart(2, '0')}/{String(TOTAL_LEVELS).padStart(2, '0')}
+          </span>
           <h1 className="dash-mission-title">{level.title}</h1>
           <span className={diffClass}>{level.difficulty}</span>
         </div>

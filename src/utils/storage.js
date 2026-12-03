@@ -3,6 +3,8 @@
  * Safely validates and restores progress even if stored data is corrupted.
  */
 
+import { TOTAL_LEVELS } from '../data/levels';
+
 export const STORAGE_KEY = 'energy_conservation_save_v1';
 
 export const DEFAULT_SAVE_DATA = {
@@ -32,15 +34,17 @@ export function sanitizeSaveData(raw) {
   }
 
   const unlockedLevel =
-    Number.isInteger(raw.unlockedLevel) && raw.unlockedLevel >= 1 && raw.unlockedLevel <= 20
+    Number.isInteger(raw.unlockedLevel) && raw.unlockedLevel >= 1 && raw.unlockedLevel <= TOTAL_LEVELS
       ? raw.unlockedLevel
-      : 1;
+      : raw.unlockedLevel > TOTAL_LEVELS
+        ? TOTAL_LEVELS
+        : 1;
 
   const completedLevels = {};
   if (raw.completedLevels && typeof raw.completedLevels === 'object' && !Array.isArray(raw.completedLevels)) {
     for (const [key, entry] of Object.entries(raw.completedLevels)) {
       const id = Number(key);
-      if (Number.isInteger(id) && id >= 1 && id <= 20 && entry && typeof entry === 'object') {
+      if (Number.isInteger(id) && id >= 1 && id <= TOTAL_LEVELS && entry && typeof entry === 'object') {
         completedLevels[id] = {
           stars: Number.isInteger(entry.stars) ? Math.max(1, Math.min(3, entry.stars)) : 1,
           highScore: Number.isFinite(entry.highScore) && entry.highScore >= 0 ? Math.round(entry.highScore) : 0,
@@ -91,13 +95,13 @@ export function sanitizeSaveData(raw) {
   };
 
   const lastPlayedLevel =
-    Number.isInteger(raw.lastPlayedLevel) && raw.lastPlayedLevel >= 1 && raw.lastPlayedLevel <= 20
+    Number.isInteger(raw.lastPlayedLevel) && raw.lastPlayedLevel >= 1 && raw.lastPlayedLevel <= TOTAL_LEVELS
       ? raw.lastPlayedLevel
       : unlockedLevel;
 
   return {
     version: 1,
-    unlockedLevel: Math.max(unlockedLevel, Math.min(20, Object.keys(completedLevels).length + 1)),
+    unlockedLevel: Math.max(unlockedLevel, Math.min(TOTAL_LEVELS, Object.keys(completedLevels).length + 1)),
     completedLevels,
     achievements,
     stats,

@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowLeft, Award, Lock, Play, RotateCcw, Star, Trophy } from 'lucide-react';
-import { LEVELS } from '../data/levels';
+import { LEVELS, TOTAL_LEVELS } from '../data/levels';
 import { ACHIEVEMENTS } from '../data/achievements';
 import { audioController } from '../utils/audio';
 
@@ -32,14 +32,14 @@ export default function LevelSelection({ saveData, onSelectLevel, onBack }) {
         >
           <ArrowLeft size={16} /> Main Menu
         </button>
-        <h2 className="screen-title">Mission Control // 20 Levels</h2>
+        <h2 className="screen-title">Mission Control // {TOTAL_LEVELS} Levels</h2>
       </div>
 
       <section className="panel-card campaign-summary-bar">
         <div className="campaign-progress-wrap">
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.86rem' }}>
             <span>
-              Campaign Completion: <strong>{completedCount} / 20</strong>
+              Campaign Completion: <strong>{completedCount} / {TOTAL_LEVELS}</strong>
             </span>
             <span className="mono" style={{ color: 'var(--cyan)' }}>
               {campaignPct}%
@@ -52,7 +52,7 @@ export default function LevelSelection({ saveData, onSelectLevel, onBack }) {
 
         <div style={{ display: 'flex', gap: 18, alignItems: 'center', flexWrap: 'wrap' }}>
           <div className="mono" style={{ fontSize: '0.9rem' }}>
-            <Star size={16} color="#facc15" style={{ verticalAlign: 'text-bottom' }} /> {totalStars}/60
+            <Star size={16} color="#facc15" style={{ verticalAlign: 'text-bottom' }} /> {totalStars}/{TOTAL_LEVELS * 3}
           </div>
           <div className="mono" style={{ fontSize: '0.9rem', color: 'var(--green)' }}>
             <Trophy size={16} style={{ verticalAlign: 'text-bottom' }} /> {totalScore.toLocaleString()} PTS

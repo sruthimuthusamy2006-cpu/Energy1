@@ -10,6 +10,7 @@ import {
   Zap,
 } from 'lucide-react';
 import shelterEmblem from '../assets/images/shelterEmblem.svg';
+import { TOTAL_LEVELS } from '../data/levels';
 import { audioController } from '../utils/audio';
 
 export default function MainMenu({
@@ -51,11 +52,11 @@ export default function MainMenu({
         <div className="menu-stats-strip">
           <div className="menu-stat-pill">
             <span className="menu-stat-label">Missions</span>
-            <span className="menu-stat-value">{completedCount}/20</span>
+            <span className="menu-stat-value">{completedCount}/{TOTAL_LEVELS}</span>
           </div>
           <div className="menu-stat-pill">
             <span className="menu-stat-label">Stars</span>
-            <span className="menu-stat-value">{totalStars}/60</span>
+            <span className="menu-stat-value">{totalStars}/{TOTAL_LEVELS * 3}</span>
           </div>
           <div className="menu-stat-pill">
             <span className="menu-stat-label">Badges</span>
@@ -75,7 +76,7 @@ export default function MainMenu({
           )}
 
           <button className="btn btn-secondary" onClick={() => handleClick(onOpenLevels)}>
-            <LayoutGrid size={18} /> LEVEL SELECT (20 MISSIONS)
+            <LayoutGrid size={18} /> LEVEL SELECT ({TOTAL_LEVELS} MISSIONS)
           </button>
 
           <div className="menu-actions-row">

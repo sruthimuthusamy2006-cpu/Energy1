@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect } from 'react';
 import { loadProgress, saveProgress, resetProgress } from '../utils/storage';
+import { TOTAL_LEVELS } from '../data/levels';
 import { audioController } from '../utils/audio';
 
 /**
@@ -17,10 +18,10 @@ function evaluateNewAchievements(prevData, level, gameState, scoreResult) {
   if (level.isRenewableChallenge && !gameState.usedGenerator) {
     unlocked.add('renewable_expert');
   }
-  if (level.id >= 15) {
+  if (level.id >= 4) {
     unlocked.add('emergency_manager');
   }
-  if (level.id === 20) {
+  if (level.id === TOTAL_LEVELS) {
     unlocked.add('world_rescuer');
   }
 
@@ -29,7 +30,7 @@ function evaluateNewAchievements(prevData, level, gameState, scoreResult) {
       ? prevData.stats.noLowBatteryWins + 1
       : prevData.stats.noLowBatteryWins;
 
-  if (nextNoLowBattWins >= 5) {
+  if (nextNoLowBattWins >= 3) {
     unlocked.add('battery_guardian');
   }
 
@@ -41,7 +42,7 @@ function evaluateNewAchievements(prevData, level, gameState, scoreResult) {
     },
   };
   const threeStarCount = Object.values(updatedCompleted).filter((c) => c.stars >= 3).length;
-  if (threeStarCount >= 10) {
+  if (threeStarCount >= 3) {
     unlocked.add('master_controller');
   }
 
@@ -73,8 +74,8 @@ export function useSaveProgress() {
 
       const updated = {
         ...prev,
-        unlockedLevel: Math.min(20, Math.max(prev.unlockedLevel, level.id + 1)),
-        lastPlayedLevel: Math.min(20, level.id + 1),
+        unlockedLevel: Math.min(TOTAL_LEVELS, Math.max(prev.unlockedLevel, level.id + 1)),
+        lastPlayedLevel: Math.min(TOTAL_LEVELS, level.id + 1),
         completedLevels: {
           ...prev.completedLevels,
           [level.id]: {
